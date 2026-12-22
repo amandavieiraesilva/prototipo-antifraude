@@ -20,12 +20,21 @@ public class AntifraudeController {
 
         String nivelRisco = (horarioSuspeito || valorAlto || cidadeAtipica) ? "ALTO" : "BAIXO";
 
+        String motivoAlerta;
+        if (horarioSuspeito || valorAlto || cidadeAtipica) {
+            motivoAlerta = "Alerta disparado: verifique horário, valor ou cidade.";
+        } else {
+            motivoAlerta = "Transação dentro do padrão.";
+        }
+
         return Map.of(
                 "statusAnalise", "CONCLUIDA",
                 "titularMascarado", mascararCpf(transacao.cpf()),
                 "valorAnalisado", transacao.valor(),
                 "cidade", transacao.cidadeOrigem(),
-                "nivelRisco", nivelRisco
+                "nivelRisco", nivelRisco,
+                "motivoAlerta", motivoAlerta
+
         );
     }
 
